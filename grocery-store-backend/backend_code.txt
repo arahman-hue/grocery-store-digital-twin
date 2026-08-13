@@ -1,0 +1,472 @@
+-e \n\n===== app/routers/employee.py =====\n
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+from pydantic import BaseModel
+
+from app.database import engine
+from app.models.employee import Employee
+from app.schemas.employee import EmployeeCreate, EmployeeResponse
+from app.auth import hash_password, verify_password, create_access_token
+
+
+router = APIRouter(
+    prefix="/employees",
+    tags=["Employees"]
+)
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+def get_db():
+    with Session(engine) as session:
+        yield session
+
+
+@router.post("/", response_model=EmployeeResponse)
+def create_employee(
+    employee: EmployeeCreate,
+    db: Session = Depends(get_db)
+):
+    new_employee = Employee(
+        name=employee.name,
+        role=employee.role,
+        email=employee.email,
+        password_hash=hash_password(employee.password)
+    )
+
+    db.add(new_employee)
+    db.commit()
+    db.refresh(new_employee)
+
+    return new_employee
+
+
+@router.get("/", response_model=list[EmployeeResponse])
+def get_employees(
+    db: Session = Depends(get_db)
+):
+    return db.query(Employee).all()
+
+
+@router.delete("/{employee_id}")
+def delete_employee(employee_id: int, db: Session = Depends(get_db)):
+    existing_employee = db.get(Employee, employee_id)
+
+    if not existing_employee:
+        raise HTTPException(status_code=404, detail="Employee not found")
+
+    db.delete(existing_employee)
+    db.commit()
+
+    return {"message": "Employee deleted successfully"}
+
+
+@router.post("/login")
+def login(credentials: LoginRequest, db: Session = Depends(get_db)):
+    employee = db.query(Employee).filter(Employee.email == credentials.email).first()
+
+    if not employee or not verify_password(credentials.password, employee.password_hash):
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+
+    token = create_access_token({"sub": employee.email, "role": employee.role})
+
+    return {"access_token": token, "token_type": "bearer"}
+-e \n\n===== app/routers/product.py =====\n
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from app.database import engine
+from app.models.product import Product
+from app.models.category import Category
+from app.schemas.product import ProductCreate, ProductResponse
+
+
+router = APIRouter(
+    prefix="/products",
+    tags=["Products"]
+)
+
+
+def get_db():
+    with Session(engine) as session:
+        yield session
+
+
+@router.post("/", response_model=ProductResponse)
+def create_product(
+    product: ProductCreate,
+    db: Session = Depends(get_db)
+):
+    category = db.get(Category, product.category_id)
+
+    if not category:
+        raise HTTPException(
+            status_code=404,
+            detail="Category not found"
+        )
+
+    new_product = Product(
+        name=product.name,
+        price=product.price,
+        category_id=product.category_id
+    )
+
+    db.add(new_product)
+    db.commit()
+    db.refresh(new_product)
+
+    return new_product
+
+
+@router.get("/", response_model=list[ProductResponse])
+def get_products(
+    db: Session = Depends(get_db)
+):
+    products = db.query(Product).all()
+
+    return products
+
+
+@router.get("/{id}", response_model=ProductResponse)
+def get_product(id: int, db: Session = Depends(get_db)):
+    product = db.get(Product, id)
+
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
+
+    return product
+
+
+@router.put("/{id}", response_model=ProductResponse)
+def update_product(id: int, product: ProductCreate, db: Session = Depends(get_db)):
+    existing_product = db.get(Product, id)
+
+    if not existing_product:
+        raise HTTPException(status_code=404, detail="Product not found")
+
+    existing_product.name = product.name
+    existing_product.price = product.price
+    existing_product.category_id = product.category_id
+
+    db.commit()
+    db.refresh(existing_product)
+
+    return existing_product
+
+
+@router.delete("/{id}")
+def delete_product(id: int, db: Session = Depends(get_db)):
+    existing_product = db.get(Product, id)
+
+    if not existing_product:
+        raise HTTPException(status_code=404, detail="Product not found")
+
+    db.delete(existing_product)
+    db.commit()
+
+    return {"message": "Product deleted successfully"}
+-e \n\n===== app/routers/category.py =====\n
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from app.database import engine
+from app.models.category import Category
+from app.schemas.category import CategoryCreate, CategoryResponse
+
+
+router = APIRouter(
+    prefix="/categories",
+    tags=["Categories"]
+)
+
+
+def get_db():
+    with Session(engine) as session:
+        yield session
+
+
+@router.post("/", response_model=CategoryResponse)
+def create_category(
+    category: CategoryCreate,
+    db: Session = Depends(get_db)
+):
+    new_category = Category(name=category.name)
+
+    db.add(new_category)
+    db.commit()
+    db.refresh(new_category)
+
+    return new_category
+
+
+@router.get("/", response_model=list[CategoryResponse])
+def get_categories(
+    db: Session = Depends(get_db)
+):
+    return db.query(Category).all()
+
+
+@router.get("/{category_id}", response_model=CategoryResponse)
+def get_category(
+    category_id: int,
+    db: Session = Depends(get_db)
+):
+    category = db.get(Category, category_id)
+
+    if not category:
+        raise HTTPException(
+            status_code=404,
+            detail="Category not found"
+        )
+
+    return category
+
+
+@router.put("/{category_id}", response_model=CategoryResponse)
+def update_category(category_id: int, category: CategoryCreate, db: Session = Depends(get_db)):
+    existing_category = db.get(Category, category_id)
+
+    if not existing_category:
+        raise HTTPException(status_code=404, detail="Category not found")
+
+    existing_category.name = category.name
+
+    db.commit()
+    db.refresh(existing_category)
+
+    return existing_category
+
+
+@router.delete("/{category_id}")
+def delete_category(category_id: int, db: Session = Depends(get_db)):
+    existing_category = db.get(Category, category_id)
+
+    if not existing_category:
+        raise HTTPException(status_code=404, detail="Category not found")
+
+    db.delete(existing_category)
+    db.commit()
+
+    return {"message": "Category deleted successfully"}
+-e \n\n===== app/auth.py =====\n
+import os
+from datetime import datetime, timedelta, timezone
+
+import bcrypt
+from dotenv import load_dotenv
+from jose import jwt, JWTError
+
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 60
+
+
+def hash_password(plain_password: str) -> str:
+    password_bytes = plain_password.encode("utf-8")
+    salt = bcrypt.gensalt()
+    hashed = bcrypt.hashpw(password_bytes, salt)
+    return hashed.decode("utf-8")
+
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    password_bytes = plain_password.encode("utf-8")
+    hashed_bytes = hashed_password.encode("utf-8")
+    return bcrypt.checkpw(password_bytes, hashed_bytes)
+
+
+def create_access_token(data: dict) -> str:
+    to_encode = data.copy()
+    expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+
+
+def decode_access_token(token: str) -> dict | None:
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        return payload
+    except JWTError:
+        return None
+-e \n\n===== app/database.py =====\n
+import os
+
+from dotenv import load_dotenv
+from sqlalchemy import create_engine
+from sqlalchemy.orm import DeclarativeBase
+
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL is not set in the .env file")
+
+engine = create_engine(DATABASE_URL)
+
+
+class Base(DeclarativeBase):
+    pass
+-e \n\n===== app/__init__.py =====\n
+-e \n\n===== app/models/__init__.py =====\n
+from app.models.category import Category
+from app.models.category import Category
+from app.models.product import Product
+-e \n\n===== app/models/employee.py =====\n
+from sqlalchemy import String
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.database import Base
+
+
+class Employee(Base):
+    __tablename__ = "employees"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False
+    )
+    role: Mapped[str] = mapped_column(
+        String(50),
+        nullable=False
+    )
+    email: Mapped[str] = mapped_column(
+        String(150),
+        unique=True,
+        nullable=False
+    )
+    password_hash: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False
+    )
+-e \n\n===== app/models/product.py =====\n
+from sqlalchemy import String, Float, ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.database import Base
+
+
+class Product(Base):
+    __tablename__ = "products"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False
+    )
+
+    price: Mapped[float] = mapped_column(
+        Float,
+        nullable=False
+    )
+
+    category_id: Mapped[int] = mapped_column(
+        ForeignKey("categories.id"),
+        nullable=False
+    )
+-e \n\n===== app/models/category.py =====\n
+from sqlalchemy import String
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.database import Base
+
+
+class Category(Base):
+    __tablename__ = "categories"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(
+        String(100),
+        unique=True,
+        nullable=False
+    )
+-e \n\n===== app/schemas/employee.py =====\n
+from pydantic import BaseModel
+
+
+class EmployeeCreate(BaseModel):
+    name: str
+    role: str
+    email: str
+    password: str
+
+
+class EmployeeResponse(BaseModel):
+    id: int
+    name: str
+    role: str
+    email: str
+
+    model_config = {
+        "from_attributes": True
+    }
+-e \n\n===== app/schemas/product.py =====\n
+from pydantic import BaseModel
+
+
+class ProductCreate(BaseModel):
+    name: str
+    price: float
+    category_id: int
+
+
+class ProductResponse(BaseModel):
+    id: int
+    name: str
+    price: float
+    category_id: int
+
+    model_config = {
+        "from_attributes": True
+    }
+-e \n\n===== app/schemas/category.py =====\n
+from pydantic import BaseModel
+
+
+class CategoryCreate(BaseModel):
+    name: str
+
+
+class CategoryResponse(BaseModel):
+    id: int
+    name: str
+
+    model_config = {
+        "from_attributes": True
+    }
+-e \n\n===== app/main.py =====\n
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.database import Base, engine
+from app.models import Category, Product
+
+from app.routers.category import router as category_router
+from app.routers.product import router as product_router
+from app.routers.employee import router as employee_router
+
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(category_router)
+app.include_router(product_router)
+app.include_router(employee_router)
+
+@app.get("/")
+def home():
+    return {"message": "Grocery Store Backend is running"}

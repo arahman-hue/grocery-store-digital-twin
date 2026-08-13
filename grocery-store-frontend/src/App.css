@@ -1,0 +1,860 @@
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --pine: #16302a;
+  --pine-light: #234339;
+  --paper: #f5f4ef;
+  --card: #ffffff;
+  --ink: #1c2621;
+  --muted: #6f7d74;
+  --mustard: #c8932a;
+  --mustard-dark: #a97a1f;
+  --sage-line: #dfe2dc;
+  --brick: #a8412f;
+  --brick-dark: #8f3527;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--paper);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  width: 240px;
+  background-color: var(--pine);
+  color: #f5f4ef;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  font-family: 'Zilla Slab', serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  margin: 0 0 2px 0;
+}
+
+.sidebar .brand-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mustard);
+  margin: 0 0 28px 0;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar nav li {
+  padding: 0;
+  border-bottom: none;
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 10px;
+  border-radius: 6px;
+  color: #cfd8d1;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar nav a .aisle-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--pine);
+  background-color: var(--mustard);
+  border-radius: 4px;
+  padding: 2px 6px;
+  min-width: 22px;
+  text-align: center;
+}
+
+.sidebar nav a:hover {
+  background-color: var(--pine-light);
+  color: #ffffff;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--pine-light);
+}
+
+.logout-button {
+  width: 100%;
+  background: none;
+  border: 1px solid var(--pine-light);
+  color: #cfd8d1;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.logout-button:hover {
+  border-color: var(--mustard);
+  color: var(--mustard);
+}
+
+/* ---------- Main content ---------- */
+
+.main-content {
+  flex: 1;
+  padding: 36px 44px;
+  max-width: 1100px;
+}
+
+.page-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mustard-dark);
+  margin: 0 0 6px 0;
+}
+
+.main-content h1 {
+  font-family: 'Zilla Slab', serif;
+  font-weight: 600;
+  font-size: 32px;
+  margin: 0 0 28px 0;
+  color: var(--ink);
+}
+
+/* ---------- Stat cards ---------- */
+
+.stats {
+  display: flex;
+  gap: 16px;
+  margin: 0 0 28px 0;
+}
+
+.stat-card {
+  background-color: var(--card);
+  border-radius: 8px;
+  padding: 18px 22px;
+  border: 1px solid var(--sage-line);
+  border-top: 3px solid var(--mustard);
+  min-width: 160px;
+}
+
+.stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px 0;
+}
+
+.stat-number {
+  font-family: 'Zilla Slab', serif;
+  font-size: 30px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* ---------- Form ---------- */
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.add-form input {
+  padding: 10px 14px;
+  border: 1px solid var(--sage-line);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  background-color: var(--card);
+  min-width: 180px;
+}
+
+.add-form input:focus {
+  outline: none;
+  border-color: var(--mustard);
+  box-shadow: 0 0 0 3px rgba(200, 147, 42, 0.15);
+}
+
+.add-form button {
+  padding: 10px 20px;
+  background-color: var(--pine);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+}
+
+.add-form button:hover {
+  background-color: var(--pine-light);
+}
+
+.add-form button[type="button"] {
+  background-color: transparent;
+  color: var(--muted);
+  border: 1px solid var(--sage-line);
+}
+
+.add-form button[type="button"]:hover {
+  background-color: var(--card);
+  color: var(--ink);
+}
+
+/* ---------- Table ---------- */
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--card);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--sage-line);
+}
+
+.product-table th {
+  text-align: left;
+  background-color: var(--pine);
+  color: #f5f4ef;
+  padding: 12px 18px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.product-table td {
+  padding: 13px 18px;
+  border-top: 1px solid var(--sage-line);
+  font-size: 14px;
+}
+
+.product-table td:first-child {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--muted);
+}
+
+.product-table tr:nth-child(even) td {
+  background-color: #faf9f6;
+}
+
+.product-table tr:hover td {
+  background-color: #f1efe8;
+}
+
+.product-table button {
+  padding: 5px 12px;
+  margin-right: 6px;
+  border: 1px solid var(--sage-line);
+  border-radius: 5px;
+  background-color: var(--card);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: all 0.15s ease;
+}
+
+.product-table button:hover {
+  background-color: var(--pine);
+  color: white;
+  border-color: var(--pine);
+}
+
+.product-table button:last-child:hover {
+  background-color: var(--brick);
+  border-color: var(--brick);
+}
+
+/* ---------- Login page ---------- */
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--pine);
+  background-image: radial-gradient(circle at 20% 20%, var(--pine-light) 0%, var(--pine) 55%);
+}
+
+.login-page .login-card {
+  background-color: var(--paper);
+  padding: 44px 40px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.login-page .login-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mustard-dark);
+  margin: 0 0 8px 0;
+  text-align: center;
+}
+
+.login-page h1 {
+  font-family: 'Zilla Slab', serif;
+  font-weight: 600;
+  font-size: 26px;
+  margin: 0 0 28px 0;
+  text-align: center;
+  color: var(--ink);
+}
+
+.login-page .add-form {
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.login-page .add-form input {
+  width: 100%;
+}
+
+.login-page .add-form button {
+  background-color: var(--mustard);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.login-page .add-form button:hover {
+  background-color: var(--mustard-dark);
+}
+
+.login-page .login-error {
+  color: var(--brick);
+  font-size: 13px;
+  text-align: center;
+  margin-top: 14px;
+}
+.badge-low-stock {
+  background: var(--brick);
+  color: var(--paper);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8em;
+}
+
+.badge-ok-stock {
+  background: var(--mustard);
+  color: var(--ink);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8em;
+}
+
+.section-heading {
+  font-family: 'Zilla Slab', serif;
+  margin-top: 2rem;
+}
+
+.receipt-tape {
+  background: var(--paper);
+  border: 1px dashed var(--ink);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.stat-card-with-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-add-product {
+  background: var(--pine);
+  color: var(--paper);
+  border: none;
+  padding: 12px 22px;
+  border-radius: 4px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.btn-add-product:hover {
+  background: #1e3e34;
+  transform: translateY(-1px);
+}
+
+.btn-add-product:active {
+  transform: translateY(0);
+}
+
+.btn-cancel {
+  background: transparent;
+  color: var(--brick);
+  border: 1.5px solid var(--brick);
+}
+
+.btn-cancel:hover {
+  background: var(--brick);
+  color: var(--paper);
+  transform: none;
+}
+/* ---------- Cold Storage ---------- */
+
+.stat-number-danger {
+  color: var(--brick);
+}
+
+.status-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.status-badge-ok {
+  background: rgba(22, 48, 42, 0.08);
+  color: var(--pine);
+  border: 1px solid var(--pine);
+}
+
+.status-badge-danger {
+  background: rgba(168, 65, 47, 0.1);
+  color: var(--brick);
+  border: 1px solid var(--brick);
+}
+
+.fridge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+  margin: 24px 0 32px 0;
+}
+
+.fridge-card {
+  background-color: var(--card);
+  border-radius: 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--sage-line);
+  border-top: 3px solid var(--mustard);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.fridge-card-breach {
+  border-top-color: var(--brick);
+  border-color: var(--brick);
+  box-shadow: 0 0 0 1px var(--brick), 0 4px 14px rgba(168, 65, 47, 0.25);
+}
+
+.fridge-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.fridge-card-header h3 {
+  font-family: 'Zilla Slab', serif;
+  font-size: 18px;
+  margin: 0;
+  flex: 1;
+  color: var(--ink);
+}
+
+.fridge-card-readings {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sage-line);
+}
+
+.fridge-card-readings .reading-label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.fridge-card-readings .reading-value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fridge-card-products {
+  margin-bottom: 14px;
+}
+
+.fridge-card-products ul {
+  margin: 6px 0 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.fridge-card-simulate {
+  display: flex;
+  gap: 8px;
+}
+
+.fridge-card-simulate input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--sage-line);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.fridge-card-simulate .btn-add-product {
+  padding: 8px 14px;
+  font-size: 0.85em;
+}
+/* ---------- Cold Storage: Futuristic Enhancements ---------- */
+
+.cold-storage-page .stat-number,
+.fridge-card-readings .reading-value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.pulse-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  position: relative;
+  top: -1px;
+}
+
+.pulse-dot-ok {
+  background: var(--pine);
+  box-shadow: 0 0 0 0 rgba(22, 48, 42, 0.6);
+  animation: pulse-ok 1.8s infinite;
+}
+
+.pulse-dot-danger {
+  background: var(--brick);
+  box-shadow: 0 0 0 0 rgba(168, 65, 47, 0.7);
+  animation: pulse-danger 1.2s infinite;
+}
+
+.pulse-dot-idle {
+  background: var(--muted);
+}
+
+@keyframes pulse-ok {
+  0% { box-shadow: 0 0 0 0 rgba(22, 48, 42, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(22, 48, 42, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 48, 42, 0); }
+}
+
+@keyframes pulse-danger {
+  0% { box-shadow: 0 0 0 0 rgba(168, 65, 47, 0.6); }
+  70% { box-shadow: 0 0 0 9px rgba(168, 65, 47, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(168, 65, 47, 0); }
+}
+
+.fridge-card {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    linear-gradient(var(--sage-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sage-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+  background-color: var(--card);
+}
+
+.fridge-card::before,
+.fridge-card::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--mustard);
+  opacity: 0.7;
+}
+
+.fridge-card::before {
+  top: 6px;
+  left: 6px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.fridge-card::after {
+  bottom: 6px;
+  right: 6px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.fridge-card-breach::before,
+.fridge-card-breach::after {
+  border-color: var(--brick);
+}
+
+.fridge-card-breach {
+  animation: breach-flicker 2.4s ease-in-out infinite;
+}
+
+@keyframes breach-flicker {
+  0%, 100% { box-shadow: 0 0 0 1px var(--brick), 0 4px 14px rgba(168, 65, 47, 0.25); }
+  50% { box-shadow: 0 0 0 1px var(--brick), 0 4px 26px rgba(168, 65, 47, 0.45); }
+}
+
+.fridge-card-breach::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--brick), transparent);
+  opacity: 0.6;
+  animation: scan-sweep 2.4s linear infinite;
+}
+
+@keyframes scan-sweep {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+.fridge-card-breach .reading-value {
+  color: var(--brick);
+  text-shadow: 0 0 8px rgba(168, 65, 47, 0.35);
+}
+
+.fridge-card-updated {
+  margin-top: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.stat-card-with-action .stat-label {
+  display: flex;
+  align-items: center;
+}
+/* ---------- Cold Storage: Impact Assessment ---------- */
+
+.fridge-card-impact {
+  margin-bottom: 14px;
+}
+
+.fridge-card-impact-active {
+  border: 1px solid var(--brick);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: rgba(168, 65, 47, 0.05);
+}
+
+.impact-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0 10px 0;
+}
+
+.impact-summary > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.impact-number {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.impact-number-danger {
+  color: var(--brick);
+}
+
+.impact-caption {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 2px;
+}
+
+.fridge-card-impact ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.fridge-card-impact li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--sage-line);
+}
+
+.fridge-card-impact li:last-child {
+  border-bottom: none;
+}
+
+.impact-line-value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+/* ---------- Cold Storage: Toasts & Manage Panel ---------- */
+
+.toast-stack {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--brick);
+  border-left: 4px solid var(--brick);
+  border-radius: 6px;
+  padding: 12px 16px;
+  min-width: 260px;
+  max-width: 340px;
+  box-shadow: 0 6px 20px rgba(28, 38, 33, 0.18);
+  animation: toast-in 0.25s ease;
+}
+
+@keyframes toast-in {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.toast-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--brick);
+  margin: 2px 0 2px 0;
+}
+
+.toast-message {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  color: var(--ink);
+  margin: 0;
+}
+
+.btn-manage-toggle {
+  background: transparent;
+  border: 1px dashed var(--sage-line);
+  color: var(--pine);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.btn-manage-toggle:hover {
+  border-color: var(--pine);
+}
+
+.manage-panel {
+  border: 1px solid var(--sage-line);
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 14px;
+  background: rgba(22, 48, 42, 0.03);
+}
+
+.manage-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.manage-row:last-child {
+  margin-bottom: 0;
+}
+
+.manage-row select {
+  flex: 1;
+  padding: 7px 8px;
+  border: 1px solid var(--sage-line);
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--card);
+}
+
+.manage-row .btn-add-product {
+  padding: 7px 12px;
+  font-size: 0.8em;
+}
